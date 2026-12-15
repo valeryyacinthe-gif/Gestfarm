@@ -2316,7 +2316,7 @@ export default function App() {
         border-radius:10px; background:#f0f4ef; color:#617568;
         transition:background .16s ease,color .16s ease,transform .16s ease;
       }
-      .gf-sidebar button[style*="rgb(234, 243, 236)"] .gf-nav-icon {
+      .gf-sidebar button[style*="#eaf3ec"] .gf-nav-icon {
         background:#dcebe0; color:#174d35;
       }
       .gf-sidebar button:hover .gf-nav-icon { background:#e4eee6; color:#174d35; transform:translateY(-1px); }
