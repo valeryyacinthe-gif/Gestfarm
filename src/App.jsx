@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  LayoutDashboard, Tractor, ClipboardList, Wallet, Package, BarChart3,
+  LayoutDashboard, Tractor, ClipboardList, Wallet, Package, BarChart3, Dna, ShoppingCart,
   Users, ClipboardCheck, Menu, X, LogOut, Plus, RefreshCw, Search, MapPin,
   AlertCircle, CheckCircle2, Trash2, CalendarDays, Activity, MessageSquare, MailCheck, Settings
 } from "lucide-react";
@@ -107,9 +107,9 @@ const nav = [
   ["dashboard", "Tableau de bord", LayoutDashboard],
   ["farms", "Mes élevages", Tractor],
   ["technical", "Suivi technique", ClipboardList],
-  ["breeders", "Reproducteurs", Activity],
+  ["breeders", "Reproducteurs", Dna],
   ["finance", "Finances", Wallet],
-  ["sales", "Ventes", Wallet],
+  ["sales", "Ventes", ShoppingCart],
   ["stocks", "Stocks", Package],
   ["reports", "Rapports", BarChart3],
   ["team", "Équipe", Users],
@@ -1966,8 +1966,14 @@ export default function App() {
     if (page === "finance") return <>
       <SectionTitle title="Finances" subtitle="Suis les recettes, les dépenses et le solde de ton élevage." action={<Button onClick={() => openModal("transaction", { transaction_type: "expense" })}><Plus size={15}/> Nouvelle opération</Button>}/>
       <div style={styles.statsGrid}><Card title="Recettes" value={money(income)} icon={Wallet}/><Card title="Dépenses" value={money(expenses)} icon={Package}/><Card title="Solde" value={money(income-expenses)} hint="Recettes moins dépenses" icon={BarChart3}/></div>
-      <div style={styles.panel}><div style={{ display: "flex", gap: 10, marginBottom: 12 }}><Search size={18} color="#718077"/><input style={{ ...inputStyle, maxWidth: 360 }} placeholder="Rechercher une opération…" value={filter} onChange={e=>setFilter(e.target.value)}/></div>
-      {visibleTransactions.length ? <div style={styles.tableWrap}><table style={styles.table}><thead><tr><th>Date</th><th>Type</th><th>Catégorie</th><th>Description</th><th>Montant</th></tr></thead><tbody>{visibleTransactions.map(t=>{const linkedSale=farmSales.find(x=>x.financial_transaction_id===t.id);return <tr key={t.id}><td>{dateLabel(t.transaction_date)}</td><td>{t.transaction_type==="revenue"?"Recette":"Dépense"}</td><td>{t.category}</td><td>{t.description || "—"}{linkedSale&&<div style={styles.muted}>Lieu : {linkedSale.location_type==="farm"?"À la ferme":linkedSale.location_type==="depot"?(linkedSale.location_name||"Dépôt / boutique"):(linkedSale.location_name||"Autre lieu")}</div>}</td><td style={{ fontWeight: 700 }}>{money(t.amount)}</td></tr>})}</tbody></table></div> : <Empty text="Aucune opération financière enregistrée."/>}</div>
+      <div className="gf-finance-panel" style={styles.panel}>
+        <div className="gf-finance-filter">
+          <label htmlFor="gf-finance-search">Filtrer les opérations</label>
+          <div className="gf-finance-searchbox"><Search size={18} aria-hidden="true"/><input id="gf-finance-search" placeholder="Catégorie ou description…" value={filter} onChange={e=>setFilter(e.target.value)}/></div>
+          <span>La recherche filtre les opérations par catégorie ou par description.</span>
+        </div>
+        {visibleTransactions.length ? <div className="gf-finance-table-wrap"><table className="gf-finance-table" style={styles.table}><thead><tr><th>Date</th><th>Catégorie</th><th>Description</th><th>Montant</th></tr></thead><tbody>{visibleTransactions.map(t=>{const linkedSale=farmSales.find(x=>x.financial_transaction_id===t.id);return <tr key={t.id}><td data-label="Date">{dateLabel(t.transaction_date)}</td><td data-label="Catégorie"><span className="gf-finance-type">{t.transaction_type==="revenue"?"Recette":"Dépense"}</span><span>{t.category}</span></td><td data-label="Description">{t.description || "—"}{linkedSale&&<div style={styles.muted}>Lieu : {linkedSale.location_type==="farm"?"À la ferme":linkedSale.location_type==="depot"?(linkedSale.location_name||"Dépôt / boutique"):(linkedSale.location_name||"Autre lieu")}</div>}</td><td data-label="Montant" className={t.transaction_type==="revenue"?"gf-finance-income":"gf-finance-expense"}>{money(t.amount)}</td></tr>})}</tbody></table></div> : <Empty text="Aucune opération financière enregistrée."/>}
+      </div>
     </>;
     if (page === "sales") return <>
       <SectionTitle title="Ventes et commercialisation" subtitle="Enregistre les ventes réalisées à la ferme, en dépôt, en boutique ou ailleurs. Chaque vente alimente automatiquement les recettes des finances." action={canCreateSales?<Button onClick={()=>openModal("sale",{sale_type:"product",sale_date:today(),location_type:"farm",quantity:"1",unit_price:""})}><Plus size={15}/> Enregistrer une vente</Button>:null}/>
@@ -2303,6 +2309,44 @@ export default function App() {
       @media (min-width:761px) { .gf-mobile-menu { display:none !important; } }
 
       /* GESTFARM visual refinement — presentation only */
+
+      /* Finance: spacious desktop table and readable mobile transaction cards */
+      .gf-finance-panel { padding: 22px !important; border: 1px solid #e5eae3 !important; border-radius: 16px !important; box-shadow: 0 3px 14px rgba(35,55,39,.035) !important; }
+      .gf-finance-filter { display:grid; gap:7px; margin-bottom:20px; max-width:560px; }
+      .gf-finance-filter label { color:#344238; font-size:13px; font-weight:700; }
+      .gf-finance-filter > span { color:#849087; font-size:11px; }
+      .gf-finance-searchbox { display:flex; align-items:center; gap:10px; border:1px solid #dfe7df; border-radius:11px; padding:0 13px; background:#fff; color:#758279; }
+      .gf-finance-searchbox:focus-within { border-color:#7ca18a; box-shadow:0 0 0 3px rgba(23,77,53,.08); }
+      .gf-finance-searchbox input { width:100%; min-width:0; border:0; outline:0; padding:13px 0; background:transparent; color:#26332b; font:inherit; font-size:14px; }
+      .gf-finance-table-wrap { width:100%; overflow-x:auto; }
+      .gf-finance-table { width:100% !important; min-width:650px; table-layout:fixed; border-collapse:separate !important; border-spacing:0 !important; }
+      .gf-finance-table th { padding:14px 16px !important; background:#f6f8f5; color:#66746b; font-size:11px; text-transform:uppercase; letter-spacing:.06em; white-space:nowrap; border-bottom:1px solid #e7ece5; }
+      .gf-finance-table th:nth-child(1) { width:17%; }
+      .gf-finance-table th:nth-child(2) { width:21%; }
+      .gf-finance-table th:nth-child(3) { width:44%; }
+      .gf-finance-table th:nth-child(4) { width:18%; text-align:right; }
+      .gf-finance-table td { padding:17px 16px !important; vertical-align:top; line-height:1.5; border-bottom:1px solid #edf0eb; overflow-wrap:anywhere; }
+      .gf-finance-table td:last-child { text-align:right; white-space:nowrap; font-weight:750; }
+      .gf-finance-table tbody tr:last-child td { border-bottom:0; }
+      .gf-finance-type { display:inline-flex; margin:0 7px 5px 0; padding:3px 7px; border-radius:20px; background:#eef4ef; color:#52695a; font-size:10px; font-weight:700; white-space:nowrap; }
+      .gf-finance-income { color:#17633e; }
+      .gf-finance-expense { color:#a34a3f; }
+      @media(max-width:760px) {
+        .gf-finance-panel { padding:14px !important; }
+        .gf-finance-filter { max-width:none; margin-bottom:14px; }
+        .gf-finance-table-wrap { overflow:visible; }
+        .gf-finance-table, .gf-finance-table tbody { display:block !important; width:100% !important; min-width:0 !important; }
+        .gf-finance-table thead { display:none !important; }
+        .gf-finance-table tbody tr { display:grid !important; grid-template-columns:minmax(0,1fr) auto; gap:12px 14px; margin:0 0 12px; padding:15px; border:1px solid #e7ece5; border-radius:13px; background:#fff; }
+        .gf-finance-table tbody tr:last-child { margin-bottom:0; }
+        .gf-finance-table td { display:block !important; min-width:0; padding:0 !important; border:0 !important; text-align:left !important; white-space:normal !important; font-size:13px; line-height:1.45; overflow-wrap:anywhere; }
+        .gf-finance-table td::before { display:block; margin-bottom:5px; content:attr(data-label); color:#89948b; font-size:9px; font-weight:750; letter-spacing:.07em; text-transform:uppercase; }
+        .gf-finance-table td:nth-child(1) { grid-column:1; color:#425248; font-weight:650; }
+        .gf-finance-table td:nth-child(2) { grid-column:1; }
+        .gf-finance-table td:nth-child(3) { grid-column:1 / -1; }
+        .gf-finance-table td:nth-child(4) { grid-column:2; grid-row:1 / span 2; align-self:start; text-align:right !important; font-size:15px; font-weight:800; }
+      }
+
       .gf-app {
         font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
         background: #f3f5f1 !important;
