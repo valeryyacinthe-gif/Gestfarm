@@ -1927,10 +1927,10 @@ export default function App() {
       <SectionTitle title="Reproducteurs" subtitle="Choisis l’espèce pour accéder à la gestion individuelle et au suivi de la reproduction." />
       <div style={styles.cardsGrid}>
         <button type="button" className="gf-species-card" onClick={()=>{setBreederSpecies("rabbits");setPage("rabbits");}} style={{border:"1px solid #e3ebe4",background:"#fff",borderRadius:14,padding:20,textAlign:"left",cursor:"pointer",display:"grid",gap:10}}>
-          <div className="gf-species-art gf-rabbit-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chow_time_for_the_rabbits_(16418264056).jpg" alt="Deux lapins adultes dans un espace d’élevage" loading="lazy" /><span className="gf-photo-credit">Photo : Shankar S. · CC BY 2.0</span></div><b style={{fontSize:17,color:GREEN}}>Reproducteurs lapins</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, accouplements, gestations, mises bas, sevrage et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des lapins →</span>
+          <div className="gf-species-art gf-rabbit-art" role="img" aria-label="Lapins reproducteurs"><span className="gf-species-emoji" aria-hidden="true">🐇</span></div><b style={{fontSize:17,color:GREEN}}>Reproducteurs lapins</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, accouplements, gestations, mises bas, sevrage et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des lapins →</span>
         </button>
         <button type="button" className="gf-species-card" onClick={()=>{setBreederSpecies("pigs");setPage("pigs");}} style={{border:"1px solid #e3ebe4",background:"#fff",borderRadius:14,padding:20,textAlign:"left",cursor:"pointer",display:"grid",gap:10}}>
-          <div className="gf-species-art gf-pig-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Breeding_boars_pig_sow-638346.jpg" alt="Un verrat adulte et une truie adulte dans un enclos d’élevage" loading="lazy" /><span className="gf-photo-credit">Photo : Jai79 · CC0</span></div><b style={{fontSize:17,color:GREEN}}>Reproducteurs porcs</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, saillies, gestations, mises bas et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des porcs →</span>
+          <div className="gf-species-art gf-pig-art" role="img" aria-label="Porcs reproducteurs"><span className="gf-species-emoji" aria-hidden="true">🐖</span></div><b style={{fontSize:17,color:GREEN}}>Reproducteurs porcs</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, saillies, gestations, mises bas et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des porcs →</span>
         </button>
       </div>
     </>;
@@ -2623,6 +2623,8 @@ export default function App() {
       .gf-workspace-switch:focus-visible,.gf-mobile-menu:focus-visible{outline:3px solid #2a704833;outline-offset:2px}
       @media(max-width:760px){.gf-main-header{display:flex!important;align-items:center!important;gap:10px!important;min-height:76px!important;padding:9px 12px!important}.gf-mobile-menu{display:inline-flex!important;flex:0 0 auto!important}.gf-header-context{gap:1px}.gf-header-context b{font-size:13px}.gf-header-farm{max-width:36vw;font-size:10px}.gf-workspace-switch{gap:6px;padding:6px 8px;border-radius:11px}.gf-workspace-switch-icon{width:30px;height:30px}.gf-workspace-switch-copy small{font-size:8px}.gf-workspace-switch-copy b{font-size:11px}.gf-species-art{height:165px!important}.gf-species-card{grid-template-rows:165px auto auto auto!important}}
 
+      .gf-species-art { display:flex;align-items:center;justify-content:center; }
+      .gf-species-emoji { display:grid;place-items:center;width:100%;height:100%;font-size:clamp(88px,14vw,132px);line-height:1;filter:drop-shadow(0 8px 8px #1c35201c); }
       .gf-print-sheet { display:none; }
       @media print {
         body * { visibility:hidden !important; }
