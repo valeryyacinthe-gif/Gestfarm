@@ -1768,7 +1768,7 @@ export default function App() {
   if (recoveryMode) return <div style={styles.authPage}>
     <form onSubmit={finishPasswordRecovery} style={styles.authCard}>
       <div style={{ textAlign: "center", marginBottom: 24 }}>
-        <img src={GESTFARM_LOGO} alt="GESTFARM by KS" style={{ width: "min(100%, 310px)", height: "auto", objectFit: "contain", margin: "0 auto 8px" }}/>
+        <div role="img" aria-label="GestFarm by Ing KS" style={{display:"flex",alignItems:"baseline",justifyContent:"center",gap:10,margin:"0 auto 12px",color:GREEN,fontFamily:"inherit"}}><span style={{fontSize:34,fontWeight:850,letterSpacing:"-1.5px",lineHeight:1}}>GestFarm</span><span style={{fontSize:15,fontWeight:650,letterSpacing:".01em",color:"#718077",whiteSpace:"nowrap"}}>by Ing KS</span></div>
         <div style={{ color: "#718077", fontSize: 12 }}>Réinitialisation du mot de passe</div>
         <p style={{ color: "#66746b", fontSize: 13, marginTop: 18 }}>Choisis un nouveau mot de passe personnel pour sécuriser ton compte.</p>
       </div>
@@ -1784,7 +1784,7 @@ export default function App() {
   if (inviteSetup && session) return <div style={styles.authPage}>
     <form onSubmit={finishInvite} style={styles.authCard}>
       <div style={{ textAlign: "center", marginBottom: 24 }}>
-        <img src={GESTFARM_LOGO} alt="GESTFARM by KS" style={{ width: "min(100%, 310px)", height: "auto", objectFit: "contain", margin: "0 auto 8px" }}/>
+        <div role="img" aria-label="GestFarm by Ing KS" style={{display:"flex",alignItems:"baseline",justifyContent:"center",gap:10,margin:"0 auto 12px",color:GREEN,fontFamily:"inherit"}}><span style={{fontSize:34,fontWeight:850,letterSpacing:"-1.5px",lineHeight:1}}>GestFarm</span><span style={{fontSize:15,fontWeight:650,letterSpacing:".01em",color:"#718077",whiteSpace:"nowrap"}}>by Ing KS</span></div>
         <div style={{ color: "#718077", fontSize: 12 }}>Activation du compte employé</div>
         <p style={{ color: "#66746b", fontSize: 13, marginTop: 18 }}>Bienvenue ! Choisis maintenant ton mot de passe personnel.</p>
       </div>
@@ -1800,7 +1800,7 @@ export default function App() {
   if (!session) return <div style={styles.authPage}>
     <form onSubmit={authMode === "recovery" ? sendPasswordRecovery : authMode === "login" ? signIn : signUp} style={styles.authCard}>
       <div style={{ textAlign: "center", marginBottom: 24 }}>
-        <img src={GESTFARM_LOGO} alt="GESTFARM by KS" style={{ width: "min(100%, 310px)", height: "auto", objectFit: "contain", margin: "0 auto 8px" }}/>
+        <div role="img" aria-label="GestFarm by Ing KS" style={{display:"flex",alignItems:"baseline",justifyContent:"center",gap:10,margin:"0 auto 12px",color:GREEN,fontFamily:"inherit"}}><span style={{fontSize:34,fontWeight:850,letterSpacing:"-1.5px",lineHeight:1}}>GestFarm</span><span style={{fontSize:15,fontWeight:650,letterSpacing:".01em",color:"#718077",whiteSpace:"nowrap"}}>by Ing KS</span></div>
         <p style={{ color: "#66746b", fontSize: 13, marginTop: 18 }}>
           {authMode === "login" ? "Connecte-toi à ton espace de gestion." : authMode === "signup" ? "Crée ton compte GESTFARM." : "Saisis ton adresse e-mail pour recevoir un lien de réinitialisation."}
         </p>
