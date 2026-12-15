@@ -1926,11 +1926,11 @@ export default function App() {
     if (page === "breeders") return <>
       <SectionTitle title="Reproducteurs" subtitle="Choisis l’espèce pour accéder à la gestion individuelle et au suivi de la reproduction." />
       <div style={styles.cardsGrid}>
-        <button type="button" onClick={()=>{setBreederSpecies("rabbits");setPage("rabbits");}} style={{border:"1px solid #e3ebe4",background:"#fff",borderRadius:14,padding:20,textAlign:"left",cursor:"pointer",display:"grid",gap:10}}>
-          <div style={{fontSize:30}}>🐇</div><b style={{fontSize:17,color:GREEN}}>Reproducteurs lapins</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, accouplements, gestations, mises bas, sevrage et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des lapins →</span>
+        <button type="button" className="gf-species-card" onClick={()=>{setBreederSpecies("rabbits");setPage("rabbits");}} style={{border:"1px solid #e3ebe4",background:"#fff",borderRadius:14,padding:20,textAlign:"left",cursor:"pointer",display:"grid",gap:10}}>
+          <div className="gf-species-art gf-rabbit-art" aria-hidden="true"><svg viewBox="0 0 240 150"><ellipse cx="121" cy="128" rx="76" ry="10" fill="#dce9dd"/><path d="M72 91c-8-24 7-48 35-51 33-4 66 13 72 42 5 25-15 39-49 40-31 1-51-8-58-31Z" fill="#b7c7b2"/><path d="M92 49C79 17 87 5 98 8c13 4 18 29 17 43M119 47c-1-34 10-48 21-42 12 7 5 34-5 49" fill="#b7c7b2" stroke="#809b83" strokeWidth="3" strokeLinecap="round"/><path d="M94 22c4 7 8 15 10 25M132 18c2 8 1 18-2 28" fill="none" stroke="#e9b8b4" strokeWidth="7" strokeLinecap="round"/><ellipse cx="151" cy="77" rx="31" ry="25" fill="#c9d6c5"/><ellipse cx="175" cy="89" rx="19" ry="15" fill="#d8e1d3"/><circle cx="163" cy="67" r="3.5" fill="#304b3b"/><circle cx="187" cy="87" r="3" fill="#9b6d68"/><path d="M91 111c-3 10-2 16 7 17M140 113c1 9 7 13 16 12" fill="none" stroke="#819982" strokeWidth="7" strokeLinecap="round"/><path d="M69 83c-13-8-21-1-18 8 3 8 13 8 22 1" fill="#c9d6c5"/></svg></div><b style={{fontSize:17,color:GREEN}}>Reproducteurs lapins</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, accouplements, gestations, mises bas, sevrage et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des lapins →</span>
         </button>
-        <button type="button" onClick={()=>{setBreederSpecies("pigs");setPage("pigs");}} style={{border:"1px solid #e3ebe4",background:"#fff",borderRadius:14,padding:20,textAlign:"left",cursor:"pointer",display:"grid",gap:10}}>
-          <div style={{fontSize:30}}>🐖</div><b style={{fontSize:17,color:GREEN}}>Reproducteurs porcs</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, saillies, gestations, mises bas et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des porcs →</span>
+        <button type="button" className="gf-species-card" onClick={()=>{setBreederSpecies("pigs");setPage("pigs");}} style={{border:"1px solid #e3ebe4",background:"#fff",borderRadius:14,padding:20,textAlign:"left",cursor:"pointer",display:"grid",gap:10}}>
+          <div className="gf-species-art gf-pig-art" aria-hidden="true"><svg viewBox="0 0 240 150"><ellipse cx="121" cy="128" rx="78" ry="10" fill="#eadfd8"/><path d="M54 91c-5-24 13-47 47-50 34-4 69 13 76 43 5 23-12 39-49 41-39 2-68-8-74-34Z" fill="#dba99b"/><path d="m78 53-8-25c-2-8 8-12 15-6l20 22M145 47l12-23c4-7 14-5 15 4l-1 31" fill="#c9877c" stroke="#ae766b" strokeWidth="3" strokeLinejoin="round"/><ellipse cx="171" cy="86" rx="28" ry="23" fill="#e6b7a9"/><ellipse cx="191" cy="91" rx="18" ry="14" fill="#d89b8e"/><ellipse cx="189" cy="91" rx="3" ry="5" fill="#8d5b55"/><ellipse cx="201" cy="91" rx="3" ry="5" fill="#8d5b55"/><circle cx="161" cy="70" r="3.5" fill="#493a35"/><path d="M79 113c-2 10 2 15 12 15M143 114c1 9 6 13 15 12" fill="none" stroke="#b77e73" strokeWidth="8" strokeLinecap="round"/><path d="M53 87c-15-10-20-2-15 7 4 7 12 6 18 0" fill="none" stroke="#dba99b" strokeWidth="6" strokeLinecap="round"/></svg></div><b style={{fontSize:17,color:GREEN}}>Reproducteurs porcs</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, saillies, gestations, mises bas et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des porcs →</span>
         </button>
       </div>
     </>;
@@ -2535,6 +2535,82 @@ export default function App() {
           font-weight: 650;
         }
         .gf-activity-table tbody tr:last-child { margin-bottom: 12px !important; }
+      }
+
+
+      /* GESTFARM complete visual system — presentation only */
+      .gf-app { --gf-ink:#26372d;--gf-muted:#748278;--gf-line:#e5ebe4;--gf-paper:#fff;--gf-canvas:#f3f6f2;--gf-green:#174d35;--gf-green-soft:#edf4ee;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;color:var(--gf-ink) !important;background:var(--gf-canvas) !important;letter-spacing:-.008em; }
+      .gf-sidebar { width:258px !important;padding:25px 15px !important;background:#fbfcfa !important;border-right:1px solid var(--gf-line) !important; }
+      .gf-sidebar > div:first-child { padding-bottom:27px !important; }
+      .gf-sidebar button { min-height:44px;border-radius:11px !important;gap:11px !important;font-size:13px !important;font-weight:550;transition:background .16s ease,color .16s ease,transform .16s ease; }
+      .gf-nav-icon { width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#f0f4ef;color:#64766a;transition:background .16s ease,color .16s ease; }
+      .gf-sidebar button:hover .gf-nav-icon { background:#e4eee6;color:#174d35; }
+      .gf-sidebar button[style*="#eaf3ec"] .gf-nav-icon { background:#dcebe0;color:#174d35; }
+      .gf-main-header { min-height:72px !important;background:rgba(255,255,255,.97) !important;border-bottom:1px solid var(--gf-line) !important;padding:0 30px !important;backdrop-filter:blur(12px); }
+      .gf-content { max-width:1480px !important;padding:30px 34px !important; }
+      .gf-content h1,.gf-content h2 { color:#203b2b;letter-spacing:-.035em; }
+      .gf-content h3 { letter-spacing:-.02em; }
+      .gf-content > div { min-width:0; }
+      .gf-content button { transition:transform .15s ease,box-shadow .15s ease,background .15s ease; }
+      .gf-content button:not(:disabled):hover { filter:brightness(.985); }
+      .gf-content button:focus-visible,.gf-sidebar button:focus-visible,.gf-app input:focus-visible,.gf-app select:focus-visible,.gf-app textarea:focus-visible { outline:3px solid rgba(42,112,72,.2);outline-offset:2px; }
+      .gf-app input,.gf-app select,.gf-app textarea { border-color:#dfe7df !important;border-radius:10px !important;color:#2c3b31; }
+      .gf-app input::placeholder,.gf-app textarea::placeholder { color:#a0aaa2; }
+      .gf-dashboard-stats { grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:15px !important;margin-bottom:22px !important; }
+      .gf-dashboard-stats > div { min-height:126px;padding:21px !important;border:1px solid var(--gf-line) !important;border-radius:16px !important;box-shadow:0 4px 16px rgba(31,55,37,.035) !important; }
+      .gf-dashboard-stats > div > div:nth-child(2) { font-size:29px !important;letter-spacing:-.04em; }
+      .gf-dashboard-columns { grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:18px !important;margin-top:0 !important; }
+      .gf-dashboard-panel { padding:23px !important;border:1px solid var(--gf-line) !important;border-radius:16px !important;box-shadow:0 4px 16px rgba(31,55,37,.03) !important; }
+      .gf-dashboard-panel h3 { color:#263d2e !important;font-size:15px !important;font-weight:700 !important;padding-bottom:13px;border-bottom:1px solid #edf1ec; }
+      /* All module tables share the same spacing and column rhythm. On small screens they scroll instead of crushing text. */
+      .gf-content table:not(.gf-finance-table):not(.gf-activity-table) { width:100% !important;min-width:720px !important;border-collapse:separate !important;border-spacing:0 !important;font-size:13px !important;color:#344238; }
+      .gf-content table:not(.gf-finance-table):not(.gf-activity-table) thead th { position:sticky;top:0;padding:14px 15px !important;background:#f5f8f4 !important;color:#66746a !important;font-size:10px !important;font-weight:750 !important;letter-spacing:.065em !important;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid #e5ebe4 !important; }
+      .gf-content table:not(.gf-finance-table):not(.gf-activity-table) tbody td { padding:14px 15px !important;vertical-align:top !important;line-height:1.5 !important;border-bottom:1px solid #edf1ec !important;overflow-wrap:anywhere; }
+      .gf-content table:not(.gf-finance-table):not(.gf-activity-table) tbody tr:last-child td { border-bottom:0 !important; }
+      .gf-content table:not(.gf-finance-table):not(.gf-activity-table) tbody tr:hover td { background:#fafcf9; }
+      .gf-content [style*="overflowX"] { max-width:100%;overscroll-behavior-x:contain;scrollbar-width:thin; }
+      .gf-activity-panel,.gf-finance-panel { padding:0 !important;overflow:hidden !important;border:1px solid var(--gf-line) !important;border-radius:16px !important;box-shadow:0 4px 16px rgba(31,55,37,.035) !important; }
+      .gf-activity-table-wrap,.gf-finance-table-wrap { overflow-x:auto; }
+      .gf-activity-table,.gf-finance-table { width:100% !important;border-collapse:separate !important;border-spacing:0 !important;font-size:13px !important;color:#344238 !important; }
+      .gf-activity-table th,.gf-finance-table th { padding:15px 16px !important;background:#f5f8f4 !important;color:#66746a !important;font-size:10px !important;font-weight:750 !important;letter-spacing:.065em !important;text-transform:uppercase;white-space:nowrap;border-bottom:1px solid #e5ebe4 !important; }
+      .gf-activity-table td,.gf-finance-table td { padding:16px !important;vertical-align:top !important;line-height:1.5 !important;border-bottom:1px solid #edf1ec !important;overflow-wrap:anywhere; }
+      .gf-activity-table tbody tr:last-child td,.gf-finance-table tbody tr:last-child td { border-bottom:0 !important; }
+      /* Original, hand-drawn vector illustrations for the two reproductive species */
+      .gf-species-card { overflow:hidden;position:relative;min-height:265px;grid-template-rows:150px auto auto auto !important;gap:8px !important;padding:19px 21px 21px !important;border-color:#e2e9e1 !important;border-radius:18px !important;box-shadow:0 5px 18px rgba(34,59,40,.045);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease; }
+      .gf-species-card:hover { transform:translateY(-3px);box-shadow:0 12px 28px rgba(34,59,40,.09);border-color:#c9d9cb !important; }
+      .gf-species-art { height:150px;display:flex;align-items:center;justify-content:center;border-radius:14px;overflow:hidden; }
+      .gf-species-art svg { width:min(100%,270px);height:100%;display:block; }
+      .gf-rabbit-art { background:linear-gradient(135deg,#f1f6ef,#e8f0e6); }
+      .gf-pig-art { background:linear-gradient(135deg,#faf2ee,#f4e9e3); }
+      .gf-species-card b { font-size:17px !important; }
+      .gf-species-card span { line-height:1.55 !important; }
+      .gf-species-card span:last-child { padding-top:5px; }
+      .gf-finance-filter { padding:21px 22px 0; }
+      .gf-finance-table-wrap { padding:0 12px 12px; }
+      .gf-finance-table { min-width:650px;table-layout:fixed; }
+      .gf-finance-table th:nth-child(1) { width:17%; }.gf-finance-table th:nth-child(2) { width:21%; }.gf-finance-table th:nth-child(3) { width:44%; }.gf-finance-table th:nth-child(4) { width:18%;text-align:right; }
+      .gf-finance-table td:last-child { text-align:right;white-space:nowrap;font-weight:750; }
+      .gf-finance-type { display:inline-flex;margin:0 7px 5px 0;padding:3px 7px;border-radius:20px;background:#eef4ef;color:#52695a;font-size:10px;font-weight:700;white-space:nowrap; }
+      .gf-finance-income { color:#17633e; }.gf-finance-expense { color:#a34a3f; }
+      @media(max-width:1050px) { .gf-dashboard-stats { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }.gf-content { padding:25px 22px !important; } }
+      @media(max-width:760px) {
+        .gf-sidebar { padding:21px 13px !important; }.gf-main-header { min-height:64px !important;padding:10px 13px !important; }.gf-content { padding:18px 13px 26px !important; }
+        .gf-dashboard-stats { grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;margin-bottom:16px !important; }
+        .gf-dashboard-stats > div { min-height:112px;padding:15px !important;border-radius:14px !important; }.gf-dashboard-stats > div > div:nth-child(2) { font-size:24px !important;margin-top:8px !important; }
+        .gf-dashboard-columns { grid-template-columns:minmax(0,1fr) !important;gap:12px !important; }.gf-dashboard-panel { padding:18px !important; }
+        .gf-content table:not(.gf-finance-table):not(.gf-activity-table) { min-width:720px !important; }.gf-content [style*="overflowX"] { overflow-x:auto !important; }
+        .gf-species-card { min-height:250px; }.gf-activity-panel,.gf-finance-panel { border-radius:14px !important; }
+        .gf-activity-table-wrap { overflow:visible !important; }.gf-activity-table,.gf-activity-table tbody { display:block !important;width:100% !important; }.gf-activity-table { min-width:0 !important; }.gf-activity-table thead { display:none !important; }
+        .gf-activity-table tbody tr { display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px 14px !important;margin:12px !important;padding:15px !important;width:auto !important;border:1px solid #e7ece5 !important;border-radius:13px !important;background:#fff !important; }
+        .gf-activity-table td { display:block !important;min-width:0 !important;padding:0 !important;border:0 !important;background:transparent !important;font-size:13px !important;line-height:1.45 !important;overflow-wrap:anywhere !important; }
+        .gf-activity-table td::before { display:block !important;content:attr(data-label);margin-bottom:4px;color:#849086;font-size:9px;font-weight:750;letter-spacing:.08em;text-transform:uppercase; }
+        .gf-activity-table td:nth-child(1),.gf-activity-table td:nth-child(6) { grid-column:1/-1; }.gf-activity-table td:nth-child(1) { padding-bottom:9px !important;border-bottom:1px solid #edf0eb !important;color:#263b2e;font-weight:650; }
+        .gf-finance-filter { padding:16px 15px 0; }.gf-finance-table-wrap { padding:0 12px 12px;overflow:visible !important; }
+        .gf-finance-table,.gf-finance-table tbody { display:block !important;width:100% !important;min-width:0 !important; }.gf-finance-table { min-width:0 !important; }.gf-finance-table thead { display:none !important; }
+        .gf-finance-table tbody tr { display:grid !important;grid-template-columns:minmax(0,1fr) auto;gap:11px 12px;margin:0 0 11px;padding:14px;border:1px solid #e7ece5;border-radius:13px;background:#fff; }.gf-finance-table tbody tr:last-child { margin-bottom:0; }
+        .gf-finance-table td { display:block !important;min-width:0;padding:0 !important;border:0 !important;text-align:left !important;white-space:normal !important;font-size:13px;line-height:1.45; }
+        .gf-finance-table td::before { display:block;margin-bottom:5px;content:attr(data-label);color:#89948b;font-size:9px;font-weight:750;letter-spacing:.07em;text-transform:uppercase; }
+        .gf-finance-table td:nth-child(1),.gf-finance-table td:nth-child(2) { grid-column:1; }.gf-finance-table td:nth-child(3) { grid-column:1/-1; }.gf-finance-table td:nth-child(4) { grid-column:2;grid-row:1/span 2;align-self:start;text-align:right !important;font-size:15px;font-weight:800; }
       }
 
       .gf-print-sheet { display:none; }
