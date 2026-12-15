@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   LayoutDashboard, Tractor, ClipboardList, Wallet, Package, BarChart3, Dna, ShoppingCart,
-  Users, ClipboardCheck, Menu, X, LogOut, Plus, RefreshCw, Search, MapPin,
+  Users, ClipboardCheck, Menu, X, LogOut, Plus, RefreshCw, Search, MapPin, UserRound, BriefcaseBusiness, ChevronDown,
   AlertCircle, CheckCircle2, Trash2, CalendarDays, Activity, MessageSquare, MailCheck, Settings
 } from "lucide-react";
 import { supabase } from "./supabase";
@@ -1927,10 +1927,10 @@ export default function App() {
       <SectionTitle title="Reproducteurs" subtitle="Choisis l’espèce pour accéder à la gestion individuelle et au suivi de la reproduction." />
       <div style={styles.cardsGrid}>
         <button type="button" className="gf-species-card" onClick={()=>{setBreederSpecies("rabbits");setPage("rabbits");}} style={{border:"1px solid #e3ebe4",background:"#fff",borderRadius:14,padding:20,textAlign:"left",cursor:"pointer",display:"grid",gap:10}}>
-          <div className="gf-species-art gf-rabbit-art"><img src="https://images.unsplash.com/photo-1613054145648-573c10d0d2e6?auto=format&fit=crop&fm=jpg&q=85&w=1200" alt="Lapins d’élevage réunis autour de leur mangeoire" loading="lazy" /></div><b style={{fontSize:17,color:GREEN}}>Reproducteurs lapins</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, accouplements, gestations, mises bas, sevrage et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des lapins →</span>
+          <div className="gf-species-art gf-rabbit-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chow_time_for_the_rabbits_(16418264056).jpg" alt="Deux lapins adultes dans un espace d’élevage" loading="lazy" /><span className="gf-photo-credit">Photo : Shankar S. · CC BY 2.0</span></div><b style={{fontSize:17,color:GREEN}}>Reproducteurs lapins</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, accouplements, gestations, mises bas, sevrage et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des lapins →</span>
         </button>
         <button type="button" className="gf-species-card" onClick={()=>{setBreederSpecies("pigs");setPage("pigs");}} style={{border:"1px solid #e3ebe4",background:"#fff",borderRadius:14,padding:20,textAlign:"left",cursor:"pointer",display:"grid",gap:10}}>
-          <div className="gf-species-art gf-pig-art"><img src="https://images.unsplash.com/photo-1651592279311-120424784c06?auto=format&fit=crop&fm=jpg&q=85&w=1200" alt="Porcelets dans un élevage sur une litière de paille" loading="lazy" /></div><b style={{fontSize:17,color:GREEN}}>Reproducteurs porcs</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, saillies, gestations, mises bas et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des porcs →</span>
+          <div className="gf-species-art gf-pig-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Breeding_boars_pig_sow-638346.jpg" alt="Un verrat adulte et une truie adulte dans un enclos d’élevage" loading="lazy" /><span className="gf-photo-credit">Photo : Jai79 · CC0</span></div><b style={{fontSize:17,color:GREEN}}>Reproducteurs porcs</b><span style={{fontSize:13,color:"#718077",lineHeight:1.5}}>Fiches individuelles, généalogie, saillies, gestations, mises bas et suivi sanitaire.</span><span style={{fontSize:12,color:ACCENT,fontWeight:700}}>Accéder à la gestion des porcs →</span>
         </button>
       </div>
     </>;
@@ -2614,6 +2614,15 @@ export default function App() {
         .gf-finance-table td:nth-child(1),.gf-finance-table td:nth-child(2) { grid-column:1; }.gf-finance-table td:nth-child(3) { grid-column:1/-1; }.gf-finance-table td:nth-child(4) { grid-column:2;grid-row:1/span 2;align-self:start;text-align:right !important;font-size:15px;font-weight:800; }
       }
 
+
+      .gf-header-context{display:grid;gap:2px;min-width:0;flex:1}.gf-header-eyebrow{color:#8a978d;font-size:9px;font-weight:800;letter-spacing:.12em}.gf-header-context b{color:#244431;font-size:15px;font-weight:750;letter-spacing:-.02em}.gf-header-farm{overflow:hidden;color:#78857b;font-size:11px;text-overflow:ellipsis;white-space:nowrap;max-width:min(55vw,440px)}
+      .gf-workspace-switch{display:flex;align-items:center;gap:10px;padding:8px 13px;border:1px solid #e1e9e1;border-radius:13px;background:#fff;color:#304637;cursor:pointer;transition:all .16s ease}.gf-workspace-switch:hover{border-color:#b9cfbd;background:#f8fbf7;box-shadow:0 4px 12px #1b4a2b0d}.gf-workspace-switch-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#edf4ee;color:#24613f}.gf-workspace-switch-copy{display:grid;gap:2px;text-align:left}.gf-workspace-switch-copy small{color:#879389;font-size:9px;font-weight:650}.gf-workspace-switch-copy b{color:#294b35;font-size:12px}
+      .gf-mobile-menu{display:none!important;align-items:center;justify-content:center;gap:7px;padding:10px 12px;border:1px solid #e1e9e1;border-radius:11px;background:#fff;color:#254b34;font-size:12px;font-weight:700;cursor:pointer}.gf-sidebar .gf-nav-icon{border:1px solid #e9eee8}
+      .gf-workspace-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:15px}.gf-workspace-personal{background:#edf5ee;color:#1d6940}.gf-workspace-business{background:#edf2f8;color:#315e8c}
+      .gf-species-art{position:relative!important;height:190px!important}.gf-species-art img{width:100%;height:100%;object-fit:cover;object-position:center}.gf-photo-credit{position:absolute;right:8px;bottom:8px;padding:4px 7px;border-radius:6px;background:#17251dbb;color:#fff;font-size:9px}.gf-species-card{grid-template-rows:190px auto auto auto!important}
+      .gf-workspace-switch:focus-visible,.gf-mobile-menu:focus-visible{outline:3px solid #2a704833;outline-offset:2px}
+      @media(max-width:760px){.gf-main-header{display:flex!important;align-items:center!important;gap:10px!important;min-height:76px!important;padding:9px 12px!important}.gf-mobile-menu{display:inline-flex!important;flex:0 0 auto!important}.gf-header-context{gap:1px}.gf-header-context b{font-size:13px}.gf-header-farm{max-width:36vw;font-size:10px}.gf-workspace-switch{gap:6px;padding:6px 8px;border-radius:11px}.gf-workspace-switch-icon{width:30px;height:30px}.gf-workspace-switch-copy small{font-size:8px}.gf-workspace-switch-copy b{font-size:11px}.gf-species-art{height:165px!important}.gf-species-card{grid-template-rows:165px auto auto auto!important}}
+
       .gf-print-sheet { display:none; }
       @media print {
         body * { visibility:hidden !important; }
@@ -2633,9 +2642,9 @@ export default function App() {
     {mobileOpen && <div className="gf-mobile-scrim" style={styles.scrim} onClick={()=>setMobileOpen(false)}/> }
     <main className="gf-main" style={styles.main}>
       <header className="gf-main-header" style={styles.header}>
-        <button className="gf-mobile-menu" aria-label="Ouvrir le menu" onClick={()=>setMobileOpen(!mobileOpen)} style={{...styles.iconButton,display:"inline-flex"}}><Menu size={20}/></button>
-        <div style={{ flex:1 }}><b style={{ color:GREEN }}>{activeFarm?.owner_id === session.user.id ? "Mon espace personnel" : "Espace professionnel"}</b><div style={styles.muted}>{activeFarm?.name || session.user.email}</div></div>
-        <button type="button" onClick={()=>{setWorkspacePickerOpen(true);setWorkspaceChoiceOpen(false);}} style={{...styles.iconButton,padding:"8px 10px",fontSize:12,fontWeight:700,whiteSpace:"nowrap"}}>Changer d’espace</button>
+        <button className="gf-mobile-menu" aria-label="Ouvrir le menu principal" aria-expanded={mobileOpen} onClick={()=>setMobileOpen(!mobileOpen)}><Menu size={20}/><span>Menu</span></button>
+        <div className="gf-header-context"><span className="gf-header-eyebrow">ESPACE ACTIF</span><b>{activeFarm?.owner_id === session.user.id ? "Espace personnel" : "Espace entreprise"}</b><span className="gf-header-farm">{activeFarm?.name || session.user.email}</span></div>
+        <button type="button" className="gf-workspace-switch" onClick={()=>{setWorkspacePickerOpen(true);setWorkspaceChoiceOpen(false);}}><span className="gf-workspace-switch-icon"><BriefcaseBusiness size={17}/></span><span className="gf-workspace-switch-copy"><small>Changer d’espace</small><b>{activeFarm?.owner_id === session.user.id ? "Personnel" : "Entreprise"}</b></span><ChevronDown size={16}/></button>
       </header>
       <div className="gf-content" style={styles.content}>
         {workspacePickerOpen && <div style={styles.overlay}>
@@ -2667,12 +2676,12 @@ export default function App() {
             </div>
             <div style={styles.cardsGrid}>
               <div style={{border:"1px solid #dce8df",borderRadius:13,padding:16,display:"grid",gap:10}}>
-                <div style={{fontSize:28}}>🐓</div><h3 style={{color:GREEN,margin:0}}>Éleveur individuel</h3>
+                <div className="gf-workspace-icon gf-workspace-personal"><UserRound size={25}/></div><h3 style={{color:GREEN,margin:0}}>Espace éleveur individuel</h3>
                 <p style={{fontSize:13,lineHeight:1.55,color:"#5c6b61",margin:0}}>Une interface claire pour gérer tes élevages, tes animaux, tes reproducteurs, la reproduction, la santé, l’alimentation, les stocks, les finances, ton journal et tes rapports imprimables.</p>
                 <Button disabled={workspaceBusy} onClick={()=>saveWorkspaceMode("individual")}>{workspaceBusy?"Enregistrement…":"Choisir cette interface"}</Button>
               </div>
               <div style={{border:"1px solid #dce8df",borderRadius:13,padding:16,display:"grid",gap:10}}>
-                <div style={{fontSize:28}}>🏢</div><h3 style={{color:GREEN,margin:0}}>Entreprise / exploitation professionnelle</h3>
+                <div className="gf-workspace-icon gf-workspace-business"><BriefcaseBusiness size={25}/></div><h3 style={{color:GREEN,margin:0}}>Espace entreprise</h3>
                 <p style={{fontSize:13,lineHeight:1.55,color:"#5c6b61",margin:0}}>L’espace complet de GESTFARM : élevages, reproducteurs, finances, stocks, équipes, invitations, rôles, tâches, absences, journal et rapports multi-exploitations.</p>
                 <Button disabled={workspaceBusy} onClick={()=>saveWorkspaceMode("enterprise")}>{workspaceBusy?"Enregistrement…":"Choisir cette interface"}</Button>
               </div>
