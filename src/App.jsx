@@ -2279,6 +2279,63 @@ export default function App() {
       .gf-app { width:100%; min-width:0; }
       .gf-sidebar { }
       .gf-main { }
+      /* GESTFARM — couche de présentation uniquement */
+      .gf-app {
+        background:#f4f5ef !important;
+        color:#29332e !important;
+        font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+        letter-spacing:-.01em;
+      }
+      .gf-sidebar {
+        background:#fbfcf9 !important;
+        border-right:1px solid #e5e9e1 !important;
+        box-shadow:8px 0 30px rgba(31,57,39,.025);
+      }
+      .gf-main-header {
+        background:rgba(251,252,249,.94) !important;
+        border-bottom:1px solid #e5e9e1 !important;
+        backdrop-filter:blur(14px);
+        -webkit-backdrop-filter:blur(14px);
+      }
+      .gf-content h2 {
+        letter-spacing:-.035em;
+        font-weight:750;
+      }
+      .gf-content h3 { letter-spacing:-.02em; }
+      .gf-app button {
+        font-family:inherit;
+        transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease;
+      }
+      .gf-app button:not(:disabled):active { transform:translateY(1px); }
+      .gf-app input,.gf-app select,.gf-app textarea {
+        font-family:inherit !important;
+        border-radius:11px !important;
+        border-color:#dce4d9 !important;
+        color:#29332e !important;
+        box-shadow:0 1px 2px rgba(25,45,31,.025);
+        transition:border-color .16s ease,box-shadow .16s ease;
+      }
+      .gf-app input:focus,.gf-app select:focus,.gf-app textarea:focus {
+        outline:none !important;
+        border-color:#6c9878 !important;
+        box-shadow:0 0 0 3px rgba(75,126,88,.13) !important;
+      }
+      .gf-app table { border-color:#e8ece5; }
+      .gf-app th {
+        background:#f4f6f1;
+        color:#526257;
+        font-size:11px;
+        font-weight:750;
+        letter-spacing:.045em;
+        text-transform:uppercase;
+      }
+      .gf-app td,.gf-app th { padding:11px 12px; }
+      .gf-app tr { border-color:#e9ede6; }
+      .gf-app .gf-modal {
+        border:1px solid #e5e9e1;
+        border-radius:20px !important;
+        box-shadow:0 28px 90px rgba(17,38,23,.2) !important;
+      }
       .gf-mobile-menu { display:none !important; }
       @media (max-width:760px) {
         .gf-app { display:block !important; min-height:100dvh !important; overflow-x:hidden !important; }
@@ -2421,31 +2478,31 @@ export default function App() {
 }
 
 const styles = {
-  app:{minHeight:"100vh",display:"flex",background:"#f5f7f5",fontFamily:"Arial, sans-serif",color:"#24352a"},
-  authPage:{minHeight:"100vh",display:"grid",placeItems:"center",background:"#f5f7f5",padding:18,fontFamily:"Arial,sans-serif"},
-  authCard:{width:"min(100%,390px)",boxSizing:"border-box",background:"#fff",padding:30,borderRadius:16,boxShadow:"0 8px 35px #173d2512",display:"grid",gap:16},
-  logoMark:{width:48,height:48,margin:"0 auto",borderRadius:14,background:GREEN,color:"#fff",display:"grid",placeItems:"center",fontWeight:800,fontSize:26},
-  sidebar:{width:245,background:"#fff",borderRight:"1px solid #e8eee9",padding:"22px 14px",boxSizing:"border-box",display:"flex",flexDirection:"column",minHeight:"100vh",position:"sticky",top:0,height:"100vh",zIndex:20,flexShrink:0},
-  brand:{display:"flex",alignItems:"center",gap:10,padding:"0 9px 28px",color:GREEN,fontSize:17,letterSpacing:.4},
+  app:{minHeight:"100vh",display:"flex",background:"#f4f5ef",fontFamily:"Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif",color:"#29332e"},
+  authPage:{minHeight:"100vh",display:"grid",placeItems:"center",background:"radial-gradient(ellipse at 15% 10%,#e4eee4 0,transparent 42%),linear-gradient(145deg,#f4f5ef 0%,#edf1e9 52%,#e7eee6 100%)",padding:22,fontFamily:"Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif"},
+  authCard:{width:"min(100%,430px)",boxSizing:"border-box",background:"rgba(255,255,255,.94)",border:"1px solid rgba(220,229,218,.9)",padding:34,borderRadius:24,boxShadow:"0 24px 70px rgba(32,61,39,.11)",display:"grid",gap:17,backdropFilter:"blur(12px)"},
+  logoMark:{width:48,height:48,margin:"0 auto",borderRadius:16,background:GREEN,color:"#fff",display:"grid",placeItems:"center",fontWeight:800,fontSize:26,boxShadow:"0 8px 18px rgba(23,77,53,.2)"},
+  sidebar:{width:252,background:"#fbfcf9",borderRight:"1px solid #e5e9e1",padding:"24px 15px",boxSizing:"border-box",display:"flex",flexDirection:"column",minHeight:"100vh",position:"sticky",top:0,height:"100vh",zIndex:20,flexShrink:0},
+  brand:{display:"flex",alignItems:"center",gap:11,padding:"0 9px 30px",color:GREEN,fontSize:17,letterSpacing:.25},
   navLabel:{fontSize:10,fontWeight:700,color:"#9aa69d",letterSpacing:1,padding:"0 10px 10px"},
-  navItem:{width:"100%",display:"flex",alignItems:"center",gap:12,border:0,borderRadius:9,padding:"11px 12px",marginBottom:4,textAlign:"left",fontSize:13,cursor:"pointer"},
+  navItem:{width:"100%",display:"flex",alignItems:"center",gap:12,border:0,borderRadius:11,padding:"11px 12px",marginBottom:5,textAlign:"left",fontSize:13,cursor:"pointer"},
   main:{flex:1,minWidth:0},
-  header:{height:70,background:"#fff",borderBottom:"1px solid #e8eee9",display:"flex",alignItems:"center",gap:14,padding:"0 25px",position:"sticky",top:0,zIndex:10},
-  content:{padding:"27px 28px",maxWidth:1450,margin:"0 auto"},
+  header:{height:74,background:"rgba(251,252,249,.94)",borderBottom:"1px solid #e5e9e1",display:"flex",alignItems:"center",gap:14,padding:"0 28px",position:"sticky",top:0,zIndex:10},
+  content:{padding:"30px 30px",maxWidth:1480,margin:"0 auto"},
   statsGrid:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:15,marginBottom:18},
-  card:{background:"#fff",border:"1px solid #e8eee9",borderRadius:13,padding:18,boxShadow:"0 2px 8px #1d462408"},
-  panel:{background:"#fff",border:"1px solid #e8eee9",borderRadius:13,padding:19,boxShadow:"0 2px 8px #1d462408",minWidth:0},
-  panelTitle:{fontSize:16,color:GREEN,margin:"0 0 13px"},
+  card:{background:"#fff",border:"1px solid #e5e9e1",borderRadius:17,padding:21,boxShadow:"0 8px 24px rgba(34,57,38,.045)"},
+  panel:{background:"#fff",border:"1px solid #e5e9e1",borderRadius:17,padding:22,boxShadow:"0 8px 24px rgba(34,57,38,.04)",minWidth:0},
+  panelTitle:{fontSize:16,color:GREEN,margin:"0 0 15px",fontWeight:750,letterSpacing:"-.02em"},
   twoCols:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:16,marginTop:16},
   cardsGrid:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:14},
   listRow:{display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,padding:"12px 0",borderBottom:"1px solid #eff3ef",fontSize:13},
   muted:{fontSize:12,color:"#7b887f",marginTop:4},
-  pill:{fontSize:11,color:GREEN,background:"#edf5ef",borderRadius:20,padding:"5px 9px",whiteSpace:"nowrap"},
+  pill:{fontSize:11,color:GREEN,background:"#eaf1e8",borderRadius:20,padding:"6px 10px",whiteSpace:"nowrap",fontWeight:700},
   tableWrap:{overflowX:"auto"},
   table:{width:"100%",borderCollapse:"collapse",fontSize:13,textAlign:"left"},
   formGrid:{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:14},
   overlay:{position:"fixed",inset:0,background:"#0d2118a6",zIndex:50,display:"grid",placeItems:"center",padding:16},
-  modal:{width:"min(100%,620px)",maxHeight:"90vh",overflowY:"auto",background:"#fff",borderRadius:15,padding:22,boxSizing:"border-box",boxShadow:"0 20px 70px #0003"},
+  modal:{width:"min(100%,620px)",maxHeight:"90vh",overflowY:"auto",background:"#fff",borderRadius:20,padding:24,boxSizing:"border-box",boxShadow:"0 28px 90px rgba(17,38,23,.2)"},
   iconButton:{border:0,background:"transparent",color:"#52645a",padding:7,borderRadius:8,cursor:"pointer"},
   linkButton:{border:0,background:"transparent",color:ACCENT,fontWeight:650,cursor:"pointer",padding:7},
   error:{color:"#a33131",background:"#fff0f0",padding:10,borderRadius:8,fontSize:13},
