@@ -2310,6 +2310,17 @@ export default function App() {
 
       /* GESTFARM visual refinement — presentation only */
 
+      /* Module navigation icon system */
+      .gf-sidebar button .gf-nav-icon {
+        width:34px; height:34px; flex:0 0 34px; display:grid; place-items:center;
+        border-radius:10px; background:#f0f4ef; color:#617568;
+        transition:background .16s ease,color .16s ease,transform .16s ease;
+      }
+      .gf-sidebar button[style*="rgb(234, 243, 236)"] .gf-nav-icon {
+        background:#dcebe0; color:#174d35;
+      }
+      .gf-sidebar button:hover .gf-nav-icon { background:#e4eee6; color:#174d35; transform:translateY(-1px); }
+      .gf-sidebar button { gap:11px !important; font-size:13px !important; }
       /* Finance: spacious desktop table and readable mobile transaction cards */
       .gf-finance-panel { padding: 22px !important; border: 1px solid #e5eae3 !important; border-radius: 16px !important; box-shadow: 0 3px 14px rgba(35,55,39,.035) !important; }
       .gf-finance-filter { display:grid; gap:7px; margin-bottom:20px; max-width:560px; }
@@ -2539,7 +2550,7 @@ export default function App() {
     <aside className={`gf-sidebar${mobileOpen ? " gf-sidebar-open" : ""}`} style={{ ...styles.sidebar, transform: mobileOpen ? "translateX(0)" : undefined }}>
       <div style={styles.brand}><img src={GESTFARM_ICON} alt="" style={{ width: 42, height: 42, objectFit: "contain", flex: "0 0 auto" }}/><div><b>GESTFARM</b><small>by KS</small></div></div>
       <div style={styles.navLabel}>MENU PRINCIPAL</div>
-      {visibleNav.map(([id,label,Icon])=><button key={id} onClick={()=>{setPage(id);setMobileOpen(false);setError("");}} style={{...styles.navItem,background:((page===id)||(id==="breeders"&&(page==="rabbits"||page==="pigs")))?"#eaf3ec":"transparent",color:((page===id)||(id==="breeders"&&(page==="rabbits"||page==="pigs")))?GREEN:"#66746b",fontWeight:((page===id)||(id==="breeders"&&(page==="rabbits"||page==="pigs")))?700:500}}><Icon size={18}/>{label}</button>)}
+      {visibleNav.map(([id,label,Icon])=><button key={id} onClick={()=>{setPage(id);setMobileOpen(false);setError("");}} style={{...styles.navItem,background:((page===id)||(id==="breeders"&&(page==="rabbits"||page==="pigs")))?"#eaf3ec":"transparent",color:((page===id)||(id==="breeders"&&(page==="rabbits"||page==="pigs")))?GREEN:"#66746b",fontWeight:((page===id)||(id==="breeders"&&(page==="rabbits"||page==="pigs")))?700:500}}><span className="gf-nav-icon"><Icon size={19} strokeWidth={1.9}/></span><span>{label}</span></button>)}
       <div style={{ marginTop:"auto", paddingTop:20 }}><button onClick={logout} style={styles.navItem}><LogOut size={18}/> Déconnexion</button></div>
     </aside>
     {mobileOpen && <div className="gf-mobile-scrim" style={styles.scrim} onClick={()=>setMobileOpen(false)}/> }
