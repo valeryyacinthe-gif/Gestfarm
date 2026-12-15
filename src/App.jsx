@@ -1878,15 +1878,15 @@ export default function App() {
         <div><b style={{color:GREEN}}>GESTFARM sur Android</b><div style={{fontSize:12,color:"#718077",marginTop:4}}>Téléchargez la dernière version de l’application sur votre téléphone.</div></div>
         <a href="https://github.com/valeryyacinthe-gif/GESTFARM-Android/releases/latest/download/app-debug.apk" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",padding:"11px 15px",borderRadius:10,background:GREEN,color:"#fff",fontWeight:750,fontSize:13,textDecoration:"none",whiteSpace:"nowrap"}}>Télécharger l’APK</a>
       </div>
-      <div style={styles.statsGrid}>
+      <div className="gf-dashboard-stats" style={styles.statsGrid}>
         <Card title="Fiches d’élevage" value={farmGroups.length} hint="Élevages suivis séparément" icon={Tractor}/>
         <Card title="Animaux présents" value={animals.toLocaleString("fr-FR")} hint="Effectif actuel des groupes" icon={Activity}/>
         <Card title="Recettes" value={money(income)} hint="Total des recettes enregistrées" icon={Wallet}/>
         <Card title="Dépenses" value={money(expenses)} hint="Total des dépenses enregistrées" icon={Package}/>
       </div>
-      <div style={styles.twoCols}>
-        <div style={styles.panel}><h3 style={styles.panelTitle}>Exploitations</h3>{farms.length ? farms.map((f) => <div key={f.id} style={styles.listRow}><div><b>{f.name}</b><div style={styles.muted}>{f.location || "Localisation non précisée"}</div></div><span style={styles.pill}>{groups.filter(g => g.farm_id === f.id).length} fiches</span></div>) : <Empty text="Aucune exploitation pour le moment."/>}</div>
-        <div style={styles.panel}><h3 style={styles.panelTitle}>Activité récente</h3>{farmRecords.slice(0,5).length ? farmRecords.slice(0,5).map((r) => <div key={r.id} style={styles.listRow}><div><b>{recordNames[r.record_type] || r.record_type}</b><div style={styles.muted}>{r.notes || "Enregistrement technique"}</div></div><span style={styles.muted}>{dateLabel(r.record_date)}</span></div>) : <Empty text="Aucune donnée technique enregistrée."/>}</div>
+      <div className="gf-dashboard-columns" style={styles.twoCols}>
+        <div className="gf-dashboard-panel" style={styles.panel}><h3 style={styles.panelTitle}>Exploitations</h3>{farms.length ? farms.map((f) => <div key={f.id} style={styles.listRow}><div><b>{f.name}</b><div style={styles.muted}>{f.location || "Localisation non précisée"}</div></div><span style={styles.pill}>{groups.filter(g => g.farm_id === f.id).length} fiches</span></div>) : <Empty text="Aucune exploitation pour le moment."/>}</div>
+        <div className="gf-dashboard-panel" style={styles.panel}><h3 style={styles.panelTitle}>Activité récente</h3>{farmRecords.slice(0,5).length ? farmRecords.slice(0,5).map((r) => <div key={r.id} style={styles.listRow}><div><b>{recordNames[r.record_type] || r.record_type}</b><div style={styles.muted}>{r.notes || "Enregistrement technique"}</div></div><span style={styles.muted}>{dateLabel(r.record_date)}</span></div>) : <Empty text="Aucune donnée technique enregistrée."/>}</div>
       </div>
     </>;
     if (page === "farms") return <>
@@ -2130,7 +2130,7 @@ export default function App() {
     </>;
     if (page === "activity") return <>
       <SectionTitle title="Journal d’activité" subtitle="Historique automatique des opérations effectuées dans la base de données."/>
-      <div style={styles.panel}>{farmLogs.length?<div style={styles.tableWrap}><table style={styles.table}><thead><tr><th>Date et heure</th><th>Action</th><th>Élément concerné</th><th>Où ?</th><th>Qui ?</th><th>Détail</th></tr></thead><tbody>{farmLogs.map(l=>{const d=l.new_data||l.old_data||{};const allGroups=[...groups,...archivedGroups];const allCycles=[...cycles,...archivedCycles];const alloc=[...stockAllocations].find(a=>a.id===(d.id||l.record_id))||[...stockAllocations].find(a=>a.id===d.allocation_id);const group=allGroups.find(g=>g.id===(d.group_id|| (l.table_name==="animal_groups"?l.record_id:null) || alloc?.group_id));const cycle=allCycles.find(c=>c.id===(d.cycle_id||(l.table_name==="production_cycles"?l.record_id:null)||group?.cycle_id));const contextualGroup=group||allGroups.find(g=>g.cycle_id===cycle?.id);const farmRow=[...farms,...archivedFarms].find(f=>f.id===l.farm_id);const farmName=[farmRow?.name,farmRow?.location].filter(Boolean).join(" · ")||"Exploitation";const stockItem=feedItems.find(i=>i.id===(d.feed_item_id||alloc?.feed_item_id));const member=farmMembers.find(m=>m.user_id===l.actor_id);const actor=l.actor_id===activeFarm?.owner_id?"Promoteur":(member?.full_name||member?.email||"Utilisateur");const tableLabels={farms:"Exploitation",production_cycles:"Élevage / cycle",animal_groups:"Bande",daily_records:"Suivi technique",feed_items:"Article de stock",feed_movements:"Mouvement de stock",gestfarm_stock_allocations:"Affectation de stock",gestfarm_stock_allocation_movements:"Mouvement de stock affecté",financial_transactions:"Finance",gestfarm_sales:"Vente"};const actionLabels={INSERT:"Création",UPDATE:"Modification",DELETE:"Suppression / archivage"};const location=[farmName,contextualGroup?.building_name?`Bâtiment ${contextualGroup.building_name}`:null,contextualGroup?.name||cycle?.name||null,stockItem?.storage_location?`Emplacement ${stockItem.storage_location}`:null,d.source_location?`De ${d.source_location}`:null,d.destination_location?`Vers ${d.destination_location}`:null].filter(Boolean).join(" · ");const detail=Object.entries(d).filter(([k,v])=>["name","quantity","quantity_allocated","quantity_consumed","quantity_transferred_out","status","record_type","notes","building_name","product_name","sale_type","movement_type","category"].includes(k)&&v!==null&&v!=="").map(([k,v])=>`${({name:"Nom",quantity:"Quantité",quantity_allocated:"Affecté",quantity_consumed:"Consommé",quantity_transferred_out:"Transféré",status:"Statut",record_type:"Suivi",notes:"Note",building_name:"Bâtiment",product_name:"Produit",sale_type:"Type de vente",movement_type:"Mouvement",category:"Catégorie"})[k]||k} : ${v}`).join(" · ");return <tr key={l.id}><td>{new Date(l.created_at).toLocaleString("fr-FR")}</td><td>{actionLabels[l.action]||l.action}</td><td>{tableLabels[l.table_name]||l.table_name}</td><td>{location||farmName}</td><td>{actor}</td><td>{detail||`Référence : ${l.record_id||"—"}`}</td></tr>})}</tbody></table></div>:<Empty text="Aucune activité enregistrée pour le moment."/>}</div>
+      <div className="gf-activity-panel" style={styles.panel}>{farmLogs.length?<div className="gf-activity-table-wrap" style={styles.tableWrap}><table className="gf-activity-table" style={styles.table}><thead><tr><th>Date et heure</th><th>Action</th><th>Élément concerné</th><th>Où ?</th><th>Qui ?</th><th>Détail</th></tr></thead><tbody>{farmLogs.map(l=>{const d=l.new_data||l.old_data||{};const allGroups=[...groups,...archivedGroups];const allCycles=[...cycles,...archivedCycles];const alloc=[...stockAllocations].find(a=>a.id===(d.id||l.record_id))||[...stockAllocations].find(a=>a.id===d.allocation_id);const group=allGroups.find(g=>g.id===(d.group_id|| (l.table_name==="animal_groups"?l.record_id:null) || alloc?.group_id));const cycle=allCycles.find(c=>c.id===(d.cycle_id||(l.table_name==="production_cycles"?l.record_id:null)||group?.cycle_id));const contextualGroup=group||allGroups.find(g=>g.cycle_id===cycle?.id);const farmRow=[...farms,...archivedFarms].find(f=>f.id===l.farm_id);const farmName=[farmRow?.name,farmRow?.location].filter(Boolean).join(" · ")||"Exploitation";const stockItem=feedItems.find(i=>i.id===(d.feed_item_id||alloc?.feed_item_id));const member=farmMembers.find(m=>m.user_id===l.actor_id);const actor=l.actor_id===activeFarm?.owner_id?"Promoteur":(member?.full_name||member?.email||"Utilisateur");const tableLabels={farms:"Exploitation",production_cycles:"Élevage / cycle",animal_groups:"Bande",daily_records:"Suivi technique",feed_items:"Article de stock",feed_movements:"Mouvement de stock",gestfarm_stock_allocations:"Affectation de stock",gestfarm_stock_allocation_movements:"Mouvement de stock affecté",financial_transactions:"Finance",gestfarm_sales:"Vente"};const actionLabels={INSERT:"Création",UPDATE:"Modification",DELETE:"Suppression / archivage"};const location=[farmName,contextualGroup?.building_name?`Bâtiment ${contextualGroup.building_name}`:null,contextualGroup?.name||cycle?.name||null,stockItem?.storage_location?`Emplacement ${stockItem.storage_location}`:null,d.source_location?`De ${d.source_location}`:null,d.destination_location?`Vers ${d.destination_location}`:null].filter(Boolean).join(" · ");const detail=Object.entries(d).filter(([k,v])=>["name","quantity","quantity_allocated","quantity_consumed","quantity_transferred_out","status","record_type","notes","building_name","product_name","sale_type","movement_type","category"].includes(k)&&v!==null&&v!=="").map(([k,v])=>`${({name:"Nom",quantity:"Quantité",quantity_allocated:"Affecté",quantity_consumed:"Consommé",quantity_transferred_out:"Transféré",status:"Statut",record_type:"Suivi",notes:"Note",building_name:"Bâtiment",product_name:"Produit",sale_type:"Type de vente",movement_type:"Mouvement",category:"Catégorie"})[k]||k} : ${v}`).join(" · ");return <tr key={l.id}><td data-label="Date et heure">{new Date(l.created_at).toLocaleString("fr-FR")}</td><td data-label="Action">{actionLabels[l.action]||l.action}</td><td data-label="Élément concerné">{tableLabels[l.table_name]||l.table_name}</td><td data-label="Où ?">{location||farmName}</td><td data-label="Qui ?">{actor}</td><td data-label="Détail">{detail||`Référence : ${l.record_id||"—"}`}</td></tr>})}</tbody></table></div>:<Empty text="Aucune activité enregistrée pour le moment."/>}</div>
     </>;
     return null;
   }
@@ -2301,6 +2301,187 @@ export default function App() {
         .gf-app td, .gf-app th { overflow-wrap:anywhere; }
       }
       @media (min-width:761px) { .gf-mobile-menu { display:none !important; } }
+
+      /* GESTFARM visual refinement — presentation only */
+      .gf-app {
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+        background: #f3f5f1 !important;
+        color: #26332b !important;
+      }
+      .gf-sidebar {
+        width: 258px !important;
+        padding: 26px 16px !important;
+        background: #fbfcfa !important;
+        border-right: 1px solid #e4e9e2 !important;
+      }
+      .gf-sidebar > div:first-child { padding-bottom: 30px !important; }
+      .gf-sidebar button {
+        min-height: 43px;
+        border-radius: 10px !important;
+        letter-spacing: .005em;
+        transition: background .16s ease, color .16s ease;
+      }
+      .gf-main-header {
+        min-height: 72px !important;
+        background: rgba(255,255,255,.96) !important;
+        border-bottom: 1px solid #e5e9e3 !important;
+        padding-left: 30px !important;
+        padding-right: 30px !important;
+      }
+      .gf-content {
+        max-width: 1400px !important;
+        padding: 30px 34px !important;
+      }
+      .gf-dashboard-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 16px !important;
+        margin-bottom: 22px !important;
+      }
+      .gf-dashboard-stats > div {
+        min-height: 126px;
+        padding: 21px !important;
+        border: 1px solid #e5eae3 !important;
+        border-radius: 15px !important;
+        box-shadow: 0 3px 12px rgba(35,55,39,.035) !important;
+      }
+      .gf-dashboard-stats > div > div:nth-child(2) {
+        font-size: 29px !important;
+        letter-spacing: -.035em;
+      }
+      .gf-dashboard-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 18px !important;
+        margin-top: 0 !important;
+      }
+      .gf-dashboard-panel {
+        padding: 23px !important;
+        border: 1px solid #e5eae3 !important;
+        border-radius: 15px !important;
+        box-shadow: 0 3px 12px rgba(35,55,39,.03) !important;
+      }
+      .gf-dashboard-panel h3 {
+        color: #263b2e !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        padding-bottom: 13px;
+        border-bottom: 1px solid #edf0eb;
+      }
+      .gf-activity-panel {
+        padding: 0 !important;
+        overflow: hidden !important;
+        border: 1px solid #e3e9e1 !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 16px rgba(35,55,39,.035) !important;
+      }
+      .gf-activity-table-wrap { overflow-x: auto; }
+      .gf-activity-table {
+        width: 100% !important;
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+        font-size: 13px !important;
+        color: #344238 !important;
+      }
+      .gf-activity-table th {
+        padding: 15px 16px !important;
+        background: #f6f8f4 !important;
+        color: #657268 !important;
+        font-size: 10px !important;
+        font-weight: 750 !important;
+        letter-spacing: .075em !important;
+        text-transform: uppercase;
+        border-bottom: 1px solid #e7ece5 !important;
+        white-space: nowrap;
+      }
+      .gf-activity-table td {
+        padding: 16px !important;
+        border-bottom: 1px solid #edf0eb !important;
+        vertical-align: top !important;
+        line-height: 1.55 !important;
+        overflow-wrap: anywhere;
+      }
+      .gf-activity-table tbody tr:last-child td { border-bottom: 0 !important; }
+      .gf-activity-table tbody tr:hover td { background: #fafbf8; }
+      .gf-activity-table td::before { display: none; }
+      .gf-dashboard-panel, .gf-activity-panel { min-width: 0; }
+      @media (max-width: 1050px) {
+        .gf-dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+        .gf-content { padding: 26px 22px !important; }
+      }
+      @media (max-width: 760px) {
+        .gf-sidebar { padding: 22px 14px !important; }
+        .gf-main-header {
+          min-height: 64px !important;
+          padding: 10px 14px !important;
+        }
+        .gf-content { padding: 20px 14px !important; }
+        .gf-dashboard-stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 10px !important;
+          margin-bottom: 16px !important;
+        }
+        .gf-dashboard-stats > div {
+          min-height: 116px;
+          padding: 15px !important;
+          border-radius: 13px !important;
+        }
+        .gf-dashboard-stats > div > div:nth-child(2) {
+          font-size: 24px !important;
+          margin-top: 9px !important;
+        }
+        .gf-dashboard-columns {
+          grid-template-columns: minmax(0, 1fr) !important;
+          gap: 12px !important;
+        }
+        .gf-dashboard-panel { padding: 18px !important; }
+        .gf-activity-panel { border-radius: 14px !important; }
+        .gf-activity-table-wrap { overflow: visible !important; }
+        .gf-activity-table,
+        .gf-activity-table tbody { display: block !important; width: 100% !important; }
+        .gf-activity-table thead { display: none !important; }
+        .gf-activity-table tbody tr {
+          display: grid !important;
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 12px 14px !important;
+          margin: 12px !important;
+          padding: 16px !important;
+          width: auto !important;
+          border: 1px solid #e7ece5 !important;
+          border-radius: 13px !important;
+          background: #fff !important;
+          box-shadow: 0 2px 8px rgba(35,55,39,.025);
+        }
+        .gf-activity-table td {
+          display: block !important;
+          min-width: 0 !important;
+          padding: 0 !important;
+          border: 0 !important;
+          background: transparent !important;
+          font-size: 13px !important;
+          line-height: 1.45 !important;
+          overflow-wrap: anywhere !important;
+          word-break: normal !important;
+        }
+        .gf-activity-table td::before {
+          display: block !important;
+          content: attr(data-label);
+          margin-bottom: 4px;
+          color: #849086;
+          font-size: 9px;
+          font-weight: 750;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+        }
+        .gf-activity-table td:nth-child(1),
+        .gf-activity-table td:nth-child(6) { grid-column: 1 / -1; }
+        .gf-activity-table td:nth-child(1) {
+          padding-bottom: 10px !important;
+          border-bottom: 1px solid #edf0eb !important;
+          color: #263b2e;
+          font-weight: 650;
+        }
+        .gf-activity-table tbody tr:last-child { margin-bottom: 12px !important; }
+      }
+
       .gf-print-sheet { display:none; }
       @media print {
         body * { visibility:hidden !important; }
